@@ -13,10 +13,10 @@ import { Loader       } from './components/Loader/Loader';
 import axios from 'axios';
 
 
-const key = '51186890-e1c8ef6e5ef4b08950db17a2f';
+const key =      '51186890-e1c8ef6e5ef4b08950db17a2f';
 const BASE_URL = 'https://pixabay.com/api/';
-// const cat = 'cat';
-const hor = 'horizontal';
+// const cat =   'cat';
+const hor =      'horizontal';
 export class App extends Component{
 
   state ={
@@ -24,8 +24,9 @@ export class App extends Component{
           search: '',
           page: 1,
           spinner: false,
-          total: null
-  };
+          total: null,
+          totalHits: null
+          };
   
   // componentDidMount(){
   //   const item = 'sun';
@@ -35,8 +36,9 @@ export class App extends Component{
 
     toPlusOne = () => {
     this.setState(prevState => ({
-      page: prevState.page + 1
-      }), () => console.log(this.state.page))
+    page: prevState.page + 1
+    }),
+    () => console.log(this.state.page))
     }
 
   componentDidUpdate(prevProps, prevState){
@@ -44,8 +46,9 @@ export class App extends Component{
     console.log(this.state.search);
     console.log(this.state.page);
 
-     if(prevState.search !== this.state.search ||
-        prevState.page !== this.state.page
+     if(prevState.search  !== this.state.search 
+        ||
+        prevState.page    !== this.state.page
       ){
         const item = this.state.search;
         const page = this.state.page;
@@ -55,11 +58,20 @@ export class App extends Component{
 
  async getAPIdata(onePage, item){
     try{
-  await axios.get( `${BASE_URL}?q=${item}&key=${key}&image_type=photo&orientation=${hor}&page=${onePage}&per_page=12`)
+  await axios.get( BASE_URL, {
+                                params: {
+                                              q: item,
+                                              key,
+                                              image_type: 'photo',
+                                              orientation: hor,
+                                              page: onePage,
+                                              per_page: 12,
+                                        },     
+                              })
         .then(response => {
           console.log(response.data)
             
-          const { hits, total } = response.data;
+          const { hits, total, totalHits } = response.data;
           console.log(hits, total);
           // console.log(hits[0].webformatURL);
 
@@ -69,7 +81,8 @@ export class App extends Component{
           this.setState(prevState => ({
           img: [...prevState.img, ...hits],
           spinner: false,
-          total
+          total,
+          totalHits
     }),
     () => console.log('total:', this.state.total)
   );
@@ -84,14 +97,14 @@ export class App extends Component{
 }
 
 
-handleSearch = search =>{
-                      this.setState({
-                        search,
-                        img: [],
-                        page: 1,
-                        spinner: true, 
-                        total: 1,
-                        })
+  handleSearch = search =>  {
+                            this.setState({
+                            search,
+                            img: [],
+                            page: 1,
+                            spinner: true, 
+                            total: 1,
+                            })
 }
 
 render(){
@@ -115,15 +128,19 @@ render(){
                     //         />
                     // </div>
                           }
-                  {!!this.state.img.length && 
+                  {!!this.state.img.length
+                  && 
                   <ImageGallery 
-                  arr={this.state.img}
-                  toPlusOne={this.toPlusOne}
+                  arr=        {this.state.img}
+                  toPlusOne=  {this.toPlusOne}
+                  page =      {this.state.page}
+                  totalHits = {this.state.totalHits}
                   />
                   }
 
                   {
-                  (this.state.total === 0) &&
+                  (this.state.total === 0)
+                  &&
                   <ErrorMessage>This is ErrorMessage</ErrorMessage>
                   }
 

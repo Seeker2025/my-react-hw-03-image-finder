@@ -8,7 +8,8 @@ import {
                                 Gallery,
                                 ImageGalleryItem,
                                 ImageGalleryItemImage,
-                                Button    
+                                Button,
+                                BoxForButton    
         }   from './ImageGallery.styled';
 
  import { Modal } from '../Modal/Modal';
@@ -39,13 +40,14 @@ export class ImageGallery extends Component{
     };
 
     render(){
-        const { arr, toPlusOne } = this.props;
+        const { arr, toPlusOne, page, totalHits } = this.props;
     return (
         <>
+       
             <Gallery>
                 { 
                 arr.map(itm=>(
-        <ImageGalleryItem  key = {itm.id}>
+                    <ImageGalleryItem  key = {itm.id}>
 
                                 <ImageGalleryItemImage
                                     data-largeimg = {itm.largeImageURL}
@@ -60,20 +62,26 @@ export class ImageGallery extends Component{
                                     onClick={this.getImage}
                                 />  
                
-        </ImageGalleryItem >
+                    </ImageGalleryItem >
         
                 ))
                 }
             {/* {console.log('length',arr.length)}  */}
-            {
-            arr.length < 504 && <Button onClick={toPlusOne}>Next</Button>
-            }
-            </Gallery>
+            </Gallery> 
 
-            {this.state.showModal &&
+        <BoxForButton>            
+            {
+            Math.ceil(totalHits / 12) > page
+            &&
+            <Button onClick={toPlusOne}>Next</Button>
+            }
+        </BoxForButton>     
+
+            {this.state.showModal
+            &&
             <Modal 
-            big={this.state.bigUrl}
-            toClose={this.toggleModal}
+            big =       {this.state.bigUrl}
+            toClose =   {this.toggleModal}
             />
             }    
         </>

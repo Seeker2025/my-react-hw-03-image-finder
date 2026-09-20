@@ -33,6 +33,7 @@ export class Searchbar extends Component{
             
             <HeaderSearchbar>
                 <SearchForm onSubmit={this.handleSubmit}>
+                    
                     <SearchFormButton type="submit" className="button">
                         <SearchFormButtonLabel className="button-label">Search</SearchFormButtonLabel>
                     </SearchFormButton>
