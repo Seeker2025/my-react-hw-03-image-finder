@@ -1,4 +1,4 @@
-import { SpinnerBox } from "./Spinner.module";
+import { SpinnerBox } from './Spinner.styled';
 import { Oval       } from 'react-loader-spinner';
 
 export const Loader = () =>{
